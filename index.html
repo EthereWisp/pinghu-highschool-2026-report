@@ -217,14 +217,15 @@ a:hover{text-decoration:underline}
 .src-list .st{flex:1;color:var(--ink)}
 .src-list a{white-space:nowrap;font-size:11.5px;color:var(--gold)}
 
-#controls{position:absolute;bottom:0;left:0;right:0;z-index:35;padding:16px 24px calc(34px + env(safe-area-inset-bottom));
+#controls{position:absolute;bottom:0;left:0;right:0;z-index:35;padding:16px 24px calc(44px + env(safe-area-inset-bottom));
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(0deg,rgba(220,236,247,.92),rgba(220,236,247,0))}
-.site-credit{position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));
-  text-align:center;font-size:10px;letter-spacing:.05em;color:rgba(46,84,108,.58);
-  pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-credit{position:absolute;left:12px;right:12px;bottom:calc(7px + env(safe-area-inset-bottom));
+  text-align:center;font-size:10px;line-height:1.55;letter-spacing:.05em;color:rgba(46,84,108,.58);
+  pointer-events:none}
+.site-credit div{white-space:nowrap}
 .site-credit b{font-weight:600;color:rgba(46,84,108,.76)}
-#replay{position:absolute;left:24px;bottom:calc(40px + env(safe-area-inset-bottom));
+#replay{position:absolute;left:24px;bottom:calc(50px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
   padding:8px 13px;font-size:12px;cursor:pointer;transition:.25s;font-family:inherit;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -237,7 +238,7 @@ a:hover{text-decoration:underline}
 #nextBtn.show{opacity:1;transform:none;pointer-events:auto}
 #nextBtn:hover{background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(58,110,145,.18)}
 #nextBtn span{margin-left:6px}
-#navHint{position:absolute;right:24px;bottom:calc(40px + env(safe-area-inset-bottom));
+#navHint{position:absolute;right:24px;bottom:calc(50px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
   padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
@@ -741,7 +742,7 @@ a:hover{text-decoration:underline}
     <button id="replay" type="button">↻ 重播本页</button>
     <button id="nextBtn" type="button">点击继续 <span>→</span></button>
     <button id="navHint" type="button">← 返回上一页</button>
-    <div class="site-credit">由 <b>WorkBuddy</b> · <b>Cloudflare</b> · <b>GitHub</b> 强力驱动　|　Copyright © 2026 <b>Wisp</b></div>
+    <div class="site-credit"><div>由 <b>WorkBuddy</b> · <b>Cloudflare</b> · <b>GitHub</b> 强力驱动</div><div>Copyright © 2026 <b>Wisp</b></div></div>
   </div>
 </div>
 
