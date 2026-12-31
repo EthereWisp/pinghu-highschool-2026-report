@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>平中 · 2026 年度记忆</title>
+<style>
+:root{
+  --ink:#1d3b50;
+  --ink-soft:#58798e;
+  --accent:#3f82ac;
+  --accent-soft:#79b4d4;
+  --gold:#9f7142;
+  --text:#1d3b50;
+  --muted:#58798e;
+  --glass:rgba(255,255,255,.6);
+  --glass-line:rgba(255,255,255,.9);
+  --glass-shadow:0 10px 28px rgba(58,110,145,.06),0 2px 6px rgba(58,110,145,.03);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:#f3f9fd;color:var(--text);-webkit-font-smoothing:antialiased;user-select:none;
+}
+input{user-select:text}
+.serif{font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.uname{color:var(--gold);font-weight:600}
+
+#stage{position:relative;width:100%;height:100dvh;overflow:hidden;
+  background:
+    radial-gradient(ellipse 72% 56% at 10% 6%,rgba(255,255,255,.62),transparent 64%),
+    radial-gradient(ellipse 64% 58% at 94% 16%,rgba(198,228,246,.34),transparent 64%),
+    radial-gradient(ellipse 62% 56% at 6% 90%,rgba(209,233,248,.36),transparent 64%),
+    radial-gradient(ellipse 56% 46% at 88% 94%,rgba(250,238,224,.3),transparent 64%),
+    linear-gradient(150deg,#eef6fb 0%,#f8fcff 48%,#eaf3f9 100%);
+}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(96px)}
+.orb.a{width:430px;height:430px;right:-130px;top:6%;background:rgba(255,255,255,.34)}
+.orb.b{width:340px;height:340px;left:-110px;bottom:4%;background:rgba(186,222,243,.2)}
+
+.topbar{position:absolute;top:0;left:0;right:0;z-index:30;padding:18px 26px;
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--ink-soft)}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:600}
+.brand .seal{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(58,110,145,.1);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:var(--accent);font-size:11px;letter-spacing:0;font-family:"Songti SC",serif;font-weight:600}
+.pager{font-variant-numeric:tabular-nums}
+.pager b{color:var(--gold);font-size:14px;font-weight:600}
+.top-right{display:flex;align-items:center;gap:14px}
+#musicBtn{background:rgba(255,255,255,.56);border:1px solid var(--glass-line);color:var(--ink-soft);
+  border-radius:99px;padding:6px 12px;font-size:11.5px;font-family:inherit;cursor:pointer;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:.25s;letter-spacing:.04em}
+#musicBtn:hover{color:var(--ink);background:rgba(255,255,255,.85)}
+#musicBtn.off{opacity:.55}
+#progress{position:absolute;top:0;left:0;height:3px;width:0;z-index:40;
+  background:linear-gradient(90deg,var(--accent-soft),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+.page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:64px 24px 118px;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(12px);transition:opacity .55s ease,transform .6s cubic-bezier(.25,.8,.25,1),visibility .55s}
+.page.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:10}
+.page.out-up{opacity:0;transform:translateY(-12px)}
+.page.out-down{opacity:0;transform:translateY(12px)}
+.inner{width:100%;max-width:600px;margin:auto;text-align:center}
+
+.anim{opacity:0;will-change:transform,opacity}
+.page.active .anim{animation:rise var(--t,720ms) cubic-bezier(.25,.75,.3,1) var(--d,0ms) both}
+.anim.pop{transform:translateY(8px)}
+.page.active .anim.pop{animation-name:pop}
+.anim.zoom{transform:translateY(10px)}
+.page.active .anim.zoom{animation-name:zoomIn}
+.anim.left{transform:translateX(-14px)}
+.page.active .anim.left{animation-name:slideL}
+.anim.wide{transform:scaleX(0)}
+.page.active .anim.wide{animation-name:lineGrow}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+
+/* 磨砂玻璃基底 */
+.num-card,.mcell,.card,.num-item,.pick,.club,.kw,.src-list li{
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:600;margin-bottom:14px}
+.title{font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif;
+  font-size:clamp(27px,5.4vw,40px);line-height:1.35;font-weight:600;letter-spacing:.05em;margin-bottom:12px;color:var(--ink)}
+.title em{font-style:normal;color:var(--gold)}
+.lead{font-size:14px;color:var(--ink-soft);line-height:1.85;margin-bottom:28px}
+.rule{height:1px;width:52px;background:linear-gradient(90deg,var(--accent-soft),transparent);margin:0 auto 24px}
+
+/* 姓名输入 */
+.name-box{display:flex;align-items:center;gap:10px;margin:30px auto 0;max-width:400px;
+  background:var(--glass);border:1px solid var(--glass-line);border-radius:99px;padding:7px 7px 7px 20px;
+  -webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.95)}
+#nameInput{flex:1;min-width:0;border:none;outline:none;background:transparent;
+  font-family:inherit;font-size:16px;color:var(--ink);letter-spacing:.04em}
+#nameInput::placeholder{color:rgba(88,121,142,.55)}
+#nameSave{flex:none;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:600;
+  color:#fff;background:var(--accent);border-radius:99px;padding:10px 22px;transition:.25s;
+  box-shadow:0 6px 18px rgba(63,130,172,.18)}
+#nameSave:hover{background:#32729a}
+.name-tip{margin-top:16px;font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+
+/* 封面 */
+.cover-year{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:clamp(88px,20vw,148px);
+  font-weight:600;line-height:1;letter-spacing:-.02em;color:#2d658a;
+  text-shadow:0 10px 32px rgba(255,255,255,.9);margin-bottom:10px}
+.cover-sub{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(26px,5.6vw,40px);
+  letter-spacing:.16em;color:var(--ink);font-weight:600;margin-bottom:16px}
+.cover-line{height:1px;width:120px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 18px}
+.cover-motto{font-family:"Songti SC",serif;font-size:14px;letter-spacing:.5em;color:var(--gold);margin-bottom:34px}
+.cover-foot{font-size:12px;letter-spacing:.28em;color:var(--ink-soft)}
+.cover-stamp{position:absolute;right:8%;top:22%;writing-mode:vertical-rl;font-family:"Songti SC",serif;
+  font-size:14px;letter-spacing:.45em;color:rgba(159,113,66,.5);border-left:1px solid rgba(159,113,66,.28);padding-left:10px}
+
+/* 提问页 */
+.q-mark{font-family:Georgia,serif;font-size:76px;line-height:.7;color:rgba(63,130,172,.34);margin-bottom:20px}
+.q-text{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(23px,5.2vw,36px);
+  line-height:1.6;letter-spacing:.05em;color:var(--ink);font-weight:600;margin-bottom:22px}
+.q-sub{font-size:12.5px;letter-spacing:.14em;color:var(--accent)}
+.q-glow{width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 24px}
+
+/* 数字页 */
+.big-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.num-card{background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;padding:24px 10px}
+.num-card .n{font-size:clamp(36px,8vw,54px);font-weight:600;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.num-card .n small{font-size:15px;color:var(--gold);margin-left:2px;font-weight:600}
+.num-card .l{font-size:12px;color:var(--ink-soft);margin-top:8px;line-height:1.5}
+.soft-line{margin-top:30px;font-size:13.5px;color:var(--ink);line-height:1.95}
+
+/* 12个月网格 */
+.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:28px}
+.mcell{background:var(--glass);border:1px solid var(--glass-line);border-radius:14px;padding:13px 6px}
+.mcell .mm{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.06em}
+.mcell .mt{font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.35}
+.mcell.hot{border-color:rgba(214,179,139,.58);background:rgba(252,243,231,.66)}
+.mcell.hot .mm{color:var(--gold)}
+
+/* 列表卡片 */
+.cards{display:flex;flex-direction:column;gap:11px;margin-top:24px;text-align:left}
+.card{background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:16px 18px}
+.card .ct{font-size:15.5px;color:var(--ink);font-weight:600;margin-bottom:5px;display:flex;align-items:baseline;gap:10px}
+.card .ct .cd{font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.card .cp{font-size:13px;color:var(--ink-soft);line-height:1.8}
+.num-list{display:flex;flex-direction:column;gap:12px;margin-top:26px;text-align:left}
+.num-item{display:flex;align-items:center;gap:16px;background:var(--glass);border:1px solid var(--glass-line);
+  border-radius:16px;padding:16px 18px}
+.num-item .idx{font-size:20px;font-weight:600;color:var(--gold);font-family:"Songti SC",serif;width:28px;flex:none}
+.num-item b{font-size:16px;color:var(--ink);display:block;letter-spacing:.04em;font-weight:600}
+.num-item span{font-size:12.5px;color:var(--ink-soft)}
+.after{margin-top:22px;font-size:13px;color:var(--gold);letter-spacing:.05em;line-height:1.8}
+
+/* 活动大字页 */
+.event-badge{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent);
+  border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:99px;padding:6px 16px;margin-bottom:20px;box-shadow:0 4px 16px rgba(58,110,145,.06)}
+.event-title{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(28px,6vw,44px);
+  line-height:1.35;color:var(--ink);font-weight:600;letter-spacing:.06em;margin-bottom:18px}
+.event-desc{font-size:14px;color:var(--ink-soft);line-height:2;max-width:480px;margin:0 auto}
+.event-tail{margin-top:24px;font-size:12.5px;color:var(--accent);letter-spacing:.12em}
+
+/* 年级选择 */
+.grade-pick{display:flex;flex-direction:column;gap:11px;margin-top:28px}
+.pick{border:1px solid var(--glass-line);background:var(--glass);border-radius:17px;padding:16px 20px;
+  color:var(--ink);cursor:pointer;text-align:left;transition:.25s;font-family:inherit}
+.pick:hover{border-color:rgba(63,130,172,.45);background:rgba(255,255,255,.8);transform:translateY(-1px)}
+.pick b{font-size:16px;display:block;font-weight:600}
+.pick span{font-size:12px;color:var(--ink-soft)}
+.pick .arr{float:right;color:var(--gold);font-size:18px}
+
+/* 社团标签 */
+.club-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.club{font-size:14px;padding:11px 18px;border-radius:99px;background:var(--glass);
+  border:1px solid var(--glass-line);color:var(--ink)}
+.club.gold{border-color:rgba(214,179,139,.58);color:var(--gold);background:rgba(252,243,231,.66)}
+
+/* 关键词 */
+.keywords{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 26px}
+.kw{font-size:13.5px;padding:9px 16px;border-radius:99px;background:var(--glass);
+  border:1px solid var(--glass-line);color:var(--ink)}
+.kw.gold{border-color:rgba(214,179,139,.58);color:var(--gold);background:rgba(252,243,231,.66)}
+.final-motto{font-family:"Songti SC",serif;font-size:clamp(22px,5vw,32px);letter-spacing:.32em;color:var(--ink);font-weight:600;margin-bottom:14px}
+.final-line{font-size:13.5px;color:var(--ink-soft);letter-spacing:.1em}
+.letter{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(17px,3.6vw,23px);
+  line-height:2;color:var(--ink);letter-spacing:.05em;margin-top:14px}
+.letter-from{margin-top:20px;font-size:12px;color:var(--gold);letter-spacing:.16em}
+
+/* 信息来源 */
+.inner.source{padding-top:8px}
+.source-scroll{max-height:calc(100dvh - 228px);overflow-y:auto;text-align:left;padding:4px 8px 20px 2px;
+  scrollbar-width:thin;scrollbar-color:rgba(63,130,172,.3) transparent}
+.source-scroll::-webkit-scrollbar{width:5px}
+.source-scroll::-webkit-scrollbar-thumb{background:rgba(63,130,172,.26);border-radius:9px}
+.src-group{margin-bottom:20px}
+.src-group h4{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.src-group h4::after{content:"";flex:1;height:1px;background:rgba(63,130,172,.18)}
+.src-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.src-list li{display:flex;gap:10px;align-items:baseline;font-size:12.5px;line-height:1.6;
+  padding:8px 12px;background:rgba(255,255,255,.5);border:1px solid var(--glass-line);border-radius:11px}
+.src-list .sd{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;font-size:11.5px}
+.src-list .st{flex:1;color:var(--ink)}
+.src-list a{white-space:nowrap;font-size:11.5px;color:var(--gold)}
+
+#controls{position:absolute;bottom:0;left:0;right:0;z-index:35;padding:16px 24px calc(22px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(0deg,rgba(220,236,247,.88),rgba(220,236,247,0))}
+#replay{position:absolute;left:24px;bottom:calc(26px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
+  padding:8px 13px;font-size:12px;cursor:pointer;transition:.25s;font-family:inherit;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#replay:hover{color:var(--ink);border-color:rgba(63,130,172,.4);background:rgba(255,255,255,.76)}
+#nextBtn{cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.08em;
+  color:var(--ink);background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:99px;
+  padding:12px 30px;box-shadow:0 12px 30px rgba(58,110,145,.14),inset 0 1px 0 rgba(255,255,255,1);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .45s ease,transform .45s ease,background .25s}
+#nextBtn.show{opacity:1;transform:none;pointer-events:auto}
+#nextBtn:hover{background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(58,110,145,.18)}
+#nextBtn span{margin-left:6px}
+#navHint{position:absolute;right:24px;bottom:calc(26px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
+  padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}
+#navHint.show{opacity:1;transform:none;pointer-events:auto}
+#navHint:hover{color:var(--ink);border-color:rgba(63,130,172,.4);background:rgba(255,255,255,.76)}
+
+@media(max-width:520px){
+  .topbar{padding:14px 18px}
+  .page{padding:58px 18px 108px}
+  .big-nums{gap:8px}
+  .num-card{padding:18px 6px}
+  .month-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+  .mcell{padding:10px 4px}
+  .mcell .mt{font-size:11.5px}
+  .cover-stamp{display:none}
+  .q-mark{font-size:60px}
+  #replay{left:16px;padding:7px 10px;font-size:11px}
+  #navHint{right:16px;padding:7px 10px;font-size:11px}
+  #musicBtn{padding:5px 9px;font-size:10.5px}
+  .name-box{padding-left:16px}
+  .name-tip{font-size:11px}
+  .src-list li{font-size:11.5px;flex-wrap:wrap;gap:4px 8px}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div id="progress"></div>
+  <div class="topbar">
+    <div class="brand"><span class="seal">平中</span><span>2026 年度记忆</span></div>
+    <div class="top-right">
+      <button id="musicBtn" type="button" aria-label="开关背景音乐">♪ 音乐开</button>
+      <div class="pager"><b id="pageNo">01</b> / <span id="pageTotal">39</span></div>
+    </div>
+  </div>
+
+  <!-- 01 姓名 -->
+  <section class="page" data-idx="0">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">平中 · 2026 年度记忆</div>
+      <h2 class="title anim" style="--d:160ms">这一年，<em>怎么称呼你？</em></h2>
+      <p class="lead anim" style="--d:280ms">写下名字，让这份年度报告只属于你</p>
+      <div class="name-box anim" style="--d:400ms">
+        <input id="nameInput" type="text" maxlength="12" autocomplete="off" placeholder="输入你的名字" aria-label="你的名字">
+        <button id="nameSave" type="button">开始 →</button>
+      </div>
+      <div class="name-tip anim" style="--d:540ms">不填也可以，先随便看看</div>
+    </div>
+  </section>
+
+  <!-- 02 封面 -->
+  <section class="page" data-idx="1">
+    <div class="cover-stamp anim" style="--d:900ms">厚德树人　勇猛精进</div>
+    <div class="inner">
+      <div class="cover-year anim zoom" style="--d:80ms;--t:1100ms">2026</div>
+      <div class="cover-sub anim" style="--d:520ms">这一年，在平中</div>
+      <div class="cover-line anim wide" style="--d:760ms;--t:700ms"></div>
+      <div class="cover-motto anim" style="--d:940ms">厚德树人 · 勇猛精进</div>
+      <div class="cover-foot anim" style="--d:1180ms"><span class="uname"></span> · 向 2027 出发</div>
+    </div>
+  </section>
+
+  <!-- 03 年度刻度 -->
+  <section class="page" data-idx="2">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">01 / 年度刻度</div>
+      <h2 class="title anim" style="--d:180ms">2026，<em>被这样记下</em></h2>
+      <div class="rule anim wide" style="--d:300ms"></div>
+      <div class="big-nums">
+        <div class="num-card anim pop" style="--d:420ms"><div class="n"><span class="count" data-to="12" data-dur="1100">0</span><small>个月</small></div><div class="l">一整年，月月有故事</div></div>
+        <div class="num-card anim pop" style="--d:580ms"><div class="n"><span class="count" data-to="76" data-dur="1100">0</span><small>届</small></div><div class="l">秋季田径运动会</div></div>
+        <div class="num-card anim pop" style="--d:740ms"><div class="n"><span class="count" data-to="38" data-dur="1100">0</span><small>届</small></div><div class="l">「一二·九」歌咏比赛</div></div>
+      </div>
+      <p class="soft-line anim" style="--d:1200ms">从 1 月来自星辰的礼物，到 5 月的「校园之春」，<br>从 8 月的军训、9 月的跑道，到 12 月的合唱与运动游园，<br>这一年的每一步，都有回响。</p>
+    </div>
+  </section>
+
+  <!-- 04 提问 -->
+  <section class="page" data-idx="3">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">这一年，你最先记住的，<br>是哪一个瞬间？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms"><span class="uname"></span>，先别急着往下翻，想想看</div>
+    </div>
+  </section>
+
+  <!-- 05 全年节拍 -->
+  <section class="page" data-idx="4">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">02 / 十二个月</div>
+      <h2 class="title anim" style="--d:160ms">平中的<em>一年节拍</em></h2>
+      <div class="month-grid" id="monthGrid"></div>
+    </div>
+  </section>
+
+  <!-- 06 1月 姜文汉星 -->
+  <section class="page" data-idx="5">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">1 月 · 追星的光</div>
+      <h2 class="event-title anim" style="--d:220ms">来自星辰的礼物</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">校党委书记姜涛专程前往成都，拜访姜文汉院士。<br>拜访期间，姜文汉院士将珍贵的「姜文汉星」国际命名证书赠予母校平湖中学。<br><br>而在同一片校园里，2026 届学长学姐已经走进 1 月首考的考场。</p>
+    </div>
+  </section>
+
+  <!-- 07 2月 年味与返校 -->
+  <section class="page" data-idx="6">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">2 月 · 年味未散</div>
+      <h2 class="event-title anim" style="--d:220ms">年后的第一声铃</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">2 月 6 日，校园里办起「凝心聚力、沐春同行」迎春游园，<br>先把新年的热闹留在了东湖之畔。<br><br>假期收尾，课表重新铺开，<br>又一轮早读、作业与课间，悄悄回到日常。</p>
+    </div>
+  </section>
+
+  <!-- 08 3月 春风 -->
+  <section class="page" data-idx="7">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">3 月 · 春风序曲</div>
+      <h2 class="event-title anim" style="--d:220ms">把节奏找回来</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">三月的风一吹，学期就正式提速了。<br>「三八」妇女节，老师们也去了独山港郁园乡野度假村，<br>在春日里给自己放了一小会儿假。<br><br>讲台下的人，也在一节节课里稳住自己的步频。</p>
+    </div>
+  </section>
+
+  <!-- 09 4月 校友 -->
+  <section class="page" data-idx="8">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">4 月 · 校友归来</div>
+      <h2 class="event-title anim" style="--d:220ms">从平中出发的人</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">4 月 5 日，第六届校友联谊座谈会举行。<br>曾经坐在这间教室里的学长学姐回到校园，<br>聊聊各自的来路，也把一句话留给还在桌前的你：<br>往前走，平中永远是你的来处。</p>
+    </div>
+  </section>
+
+  <!-- 10 5月 校园之春与心理游园 -->
+  <section class="page" data-idx="9">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">5 月 · 舞台与心</div>
+      <h2 class="event-title anim" style="--d:220ms">国风，和「时间邮局」</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">第三十八届「校园之春」以「国风」为题：<br>灵舞社《众里寻他》、空竹《炫舞》、课本剧《雷雨》、合唱《立春》轮番登场。<br><br>5 月 8 日，心理游园会在篮球场开张，<br>红色「时间邮局」前排起队，绘画社的 24 幅积极心理品质插画、体感游戏与桌面游戏，<br>把五月的风变得很轻。</p>
+    </div>
+  </section>
+
+  <!-- 11 提问 -->
+  <section class="page" data-idx="10">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">五月的风里，<br>你更记得哪一场热闹？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">舞台上的聚光灯，还是邮筒旁的那封信</div>
+    </div>
+  </section>
+
+  <!-- 12 6月 毕业与祝福 -->
+  <section class="page" data-idx="11">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">6 月 · 蝉鸣盛夏</div>
+      <h2 class="event-title anim" style="--d:220ms">送别，与被祝福</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">高考前，当时高二（今 2027 届）各班手写祝福贺卡，<br>老师们穿上红衣服在高三各班快闪，把「高处再相逢」藏进一首《再见》里。<br><br>6 月 18 日，2026 届毕业典礼如期举行。<br>有人挥手告别，当时高二的你在台下悄悄记下：明年轮到我了。</p>
+    </div>
+  </section>
+
+  <!-- 13 7月 新起点 -->
+  <section class="page" data-idx="12">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">7 月 · 筑梦新起点</div>
+      <h2 class="event-title anim" style="--d:220ms">一张心愿明信片</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">7 月 6 日，2026 级新生家长见面会在体育馆召开。<br>优秀毕业生分享「调整心态、科学方法、自律、平衡生活」四条心得，<br>新同学在明信片上写下心愿，投进心愿箱。<br><br>三年，就从这张卡片开始。</p>
+    </div>
+  </section>
+
+  <!-- 14 8月 军训与开学 -->
+  <section class="page" data-idx="13">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">8 月 · 汗水里的第一堂课</div>
+      <h2 class="event-title anim" style="--d:220ms">站直了，再往前</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">2029 届新生军训：站军姿、踏齐步，令行禁止，迎难而上。<br><br>8 月 31 日开学典礼上，姜涛书记送出三点期望：<br>心怀家国，突破自我，同心聚力。<br>三个年级，各有了新一年的坐标。</p>
+    </div>
+  </section>
+
+  <!-- 15 9月 运动会与社团 -->
+  <section class="page" data-idx="14">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">9 月 · 跑道与摊位</div>
+      <h2 class="event-title anim" style="--d:220ms">三天运动会，一场招新</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">9 月 28 日至 30 日，第 76 届秋季田径运动会举行。<br>短跑、长跑、跳跃、投掷，接力棒一次次交接，看台上的加油牌连成一片。<br><br>9 月 29 日，体育馆前社团招新火热开启：<br>模联、围棋、羽毛球、心理社、乱步推理社……高一高二在摊位前排起了队。</p>
+    </div>
+  </section>
+
+  <!-- 16 10月 社团专题与动员 -->
+  <section class="page" data-idx="15">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">10 月 · 镜头与思辨</div>
+      <h2 class="event-title anim" style="--d:220ms">课本之外的那张桌子</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">「学生精品社团专题」陆续登场：<br>曙光摄影社练光影与构图，乱步推理社围桌解谜，模拟法庭社团沉浸式开庭，<br>心晴部落玩起桌面游戏，后来还有文印社的篆刻与围棋社的黑白对弈。<br><br>10 月 7 日，2027 届高考动员大会在平湖中学召开，新一届高三正式擂鼓。</p>
+    </div>
+  </section>
+
+  <!-- 17 11月 秋日排练 -->
+  <section class="page" data-idx="16">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">11 月 · 秋日</div>
+      <h2 class="event-title anim" style="--d:220ms">傍晚的歌声，慢慢起调</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">「一二·九」歌咏比赛的往届影像被翻出来，<br>新一届的排练就在放学后的教室里悄悄准备起来。<br><br>精品社团专题也一场接一场：摄影、推理、模拟法庭、篆刻、围棋。<br>11 月 14 日，张益唐教授的一场数学讲座，<br>给这个忙碌的月份添了一点课本之外的余韵。</p>
+    </div>
+  </section>
+
+  <!-- 18 12月 歌咏与运动游园 -->
+  <section class="page" data-idx="17">
+    <div class="inner">
+      <div class="event-badge anim pop" style="--d:80ms">12 月 · 歌声与奔赴</div>
+      <h2 class="event-title anim" style="--d:220ms">最嘹亮的夜，最轻松的下午</h2>
+      <div class="q-glow anim wide" style="--d:360ms"></div>
+      <p class="event-desc anim" style="--d:480ms">12 月 5 日，第 38 届纪念「一二·九」运动歌咏比赛举行，<br>以歌声回望峥嵘岁月，以旋律致敬先辈风骨。<br><br>12 月 29 日，2027 届高三在田径场与体育馆开展运动游园减压：<br>投篮、排球发球、15 米射门、投壶、双人跳绳，<br>闯关成功还能领到一枚「勇猛精进福」书签。</p>
+    </div>
+  </section>
+
+  <!-- 19 提问 -->
+  <section class="page" data-idx="18">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">十二个月走完了，<br>哪一些，真正属于你？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">不同年级，有不同的 2026</div>
+    </div>
+  </section>
+
+  <!-- 20 年级选择（提前到 12 个月主题之后） -->
+  <section class="page" data-idx="19">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">03 / <span class="uname"></span>，轮到你了</div>
+      <h2 class="title anim" style="--d:160ms">现在的你，<em>读几年级？</em></h2>
+      <div class="rule anim wide" style="--d:260ms"></div>
+      <div class="grade-pick">
+        <button class="pick anim left" style="--d:380ms" data-go="20"><span class="arr">→</span><b>高一 · 2026 级</b><span>今年才来，一切从夏天开始</span></button>
+        <button class="pick anim left" style="--d:540ms" data-go="24"><span class="arr">→</span><b>高二 · 2025 级</b><span>去年入校，今年轮到你上场</span></button>
+        <button class="pick anim left" style="--d:700ms" data-go="28"><span class="arr">→</span><b>高三 · 2027 届</b><span>冲刺线，为明年 1 月蓄力</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 高一 1 -->
+  <section class="page" data-idx="20" data-next="21">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高一 · 2026 级</div>
+      <h2 class="title anim" style="--d:160ms"><span class="uname"></span>，<em>从这个夏天开始</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">07.06</span>新生家长见面会</div><p class="cp">学长学姐分享心态、方法与自律，你在明信片上写下心愿，投进心愿箱。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">8 月</span>2029 届新生军训</div><p class="cp">站军姿、踏齐步，第一堂高中课，是和身边的同伴一起坚持下来。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">08.31</span>开学典礼</div><p class="cp">心怀家国、突破自我、同心聚力，三点期望成了高中三年的坐标。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 高一 2 -->
+  <section class="page" data-idx="21" data-next="22">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高一 · 2026 级</div>
+      <h2 class="title anim" style="--d:160ms">你的<em>第一个秋天</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:320ms"><div class="ct"><span class="cd">09.29</span>社团招新</div><p class="cp">体育馆前摊位排开，模联、围棋、羽毛球、心理社、乱步推理社……第一次为自己挑一个兴趣。</p></div>
+        <div class="card anim left" style="--d:480ms"><div class="ct"><span class="cd">秋日</span>「勇于突破」主题班会</div><p class="cp">高一年级围绕主题开班会，国防教育、知识问答、合唱，讲台交到同学自己手里。</p></div>
+        <div class="card anim left" style="--d:640ms"><div class="ct"><span class="cd">10.26</span>高一普法课</div><p class="cp">平湖检察走进高一年级，聊网络欺凌、「开盒挂人」与低价充值诈骗。</p></div>
+        <div class="card anim left" style="--d:800ms"><div class="ct"><span class="cd">10—12 月</span>精品社团专题</div><p class="cp">曙光摄影社练构图与用光，心晴部落团建，模拟法庭开庭，文印社执刀习印，围棋社黑白对弈。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 高一 3 -->
+  <section class="page" data-idx="22" data-next="23">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高一 · 2026 级</div>
+      <h2 class="title anim" style="--d:160ms">跑过、唱过，<em>就认识了彼此</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">09.28—30</span>第 76 届秋季运动会</div><p class="cp">第一次以平中人的身份站在看台上，为班里的接力棒喊到嗓子哑。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">12.05</span>第 38 届「一二·九」歌咏</div><p class="cp">和全班一起排练一首歌，在合唱里记住这个冬天。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">12.31</span>写给同学们的话</div><p class="cp">「不必急于求成，成长自有节奏」——这句新年寄语，正好送给刚起步的你。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 高一提问 -->
+  <section class="page" data-idx="23" data-next="32">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">那张心愿明信片上，<br>你写了什么？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">给高一 · 2026 级</div>
+    </div>
+  </section>
+
+  <!-- 25 高二 1：1—6 月当时仍是高一 -->
+  <section class="page" data-idx="24" data-next="25">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高二 · 2025 级</div>
+      <h2 class="title anim" style="--d:160ms">上半年，<em>你还是高一</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">1 月 · 7 月</span>学期末的学考</div><p class="cp">这两次学期末，你都以高一的身份走进考场，一门一门把基础夯实，也把选科后的方向走得更清楚。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">05.08</span>「时间邮局」里的那封信</div><p class="cp">5 月 8 日心理游园会，还是高一的你在红色邮筒旁写下对未来的期许，郑重投递。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">5 月</span>「校园之春」的聚光灯</div><p class="cp">《雷雨》节选、《牧民新歌》、《咏春》……当时高一各班与灵舞社、风荷合唱团，把国风演成了自己的舞台。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 高二 2：7 月之后升入高二 -->
+  <section class="page" data-idx="25" data-next="26">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高二 · 2025 级</div>
+      <h2 class="title anim" style="--d:160ms">升入高二，<em>轮到你上场</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">09.29</span>招新摊位的「老人」</div><p class="cp">从去年排队报名的新生，变成今年给高一介绍社团的社长与骨干。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">9 月 · 12 月</span>跑道与合唱</div><p class="cp">第 76 届秋季运动会的接力、第 38 届「一二·九」歌咏的声部，都是升入高二后亲历的。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 高二 3 -->
+  <section class="page" data-idx="26" data-next="27">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高二 · 2025 级</div>
+      <h2 class="title anim" style="--d:160ms">社团里，<em>角色变了</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:320ms"><div class="ct"><span class="cd">10—12 月</span>精品社团专题</div><p class="cp">曙光摄影社练构图与用光，乱步推理社围桌解谜，模拟法庭开庭，心晴部落、文印社篆刻、围棋社对弈轮番登场。</p></div>
+        <div class="card anim left" style="--d:520ms"><div class="ct"><span class="cd">10 月</span>「美丽校园」志愿服务</div><p class="cp">和同学一起清扫校园角落，熟悉的走廊和操场，也因为这一下午亮了一点。</p></div>
+      </div>
+      <div class="club-grid">
+        <span class="club anim pop" style="--d:680ms">曙光摄影社</span>
+        <span class="club anim pop" style="--d:740ms">乱步推理社</span>
+        <span class="club anim pop" style="--d:800ms">模拟法庭</span>
+        <span class="club anim pop" style="--d:860ms">心晴部落</span>
+        <span class="club anim pop" style="--d:920ms">文印社</span>
+        <span class="club gold anim pop" style="--d:980ms">围棋社</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 高二提问 -->
+  <section class="page" data-idx="27" data-next="32">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">从高一到高二，<br>你最明显的变化是什么？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">给高二 · 2025 级</div>
+    </div>
+  </section>
+
+  <!-- 29 高三 1 -->
+  <section class="page" data-idx="28" data-next="29">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高三 · 2027 届</div>
+      <h2 class="title anim" style="--d:160ms">这一程，<em>已经擂鼓</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">1 月 · 6 月</span>那时你读高二</div><p class="cp">2026 届学长学姐走过首考、高考与 6 月 18 日毕业典礼；6 月一过，你就从高二升成了高三。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">10.07</span>2027 届高考动员大会</div><p class="cp">平湖市 2027 届高考动员大会在平湖中学召开，授旗、宣誓，新一届高三正式出征。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">整个冬天</span>为明年 1 月首考蓄力</div><p class="cp">月考、限时练、嘉兴基测、浙东北联考、Z20 联盟考……大考小考一次次校准，把节奏稳在自己手里。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30 高三 2 -->
+  <section class="page" data-idx="29" data-next="30">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高三 · 2027 届</div>
+      <h2 class="title anim" style="--d:160ms">松一口气，<em>也有办法</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">12.29</span>运动游园暨首考减压</div><p class="cp">全体高三奔赴田径场与体育馆：投篮、排球发球、15 米射门、投壶、双人跳绳，闯关赢一枚「勇猛精进福」书签。</p></div>
+        <div class="card anim left" style="--d:540ms"><div class="ct"><span class="cd">5 月</span>当时高二，送考高三</div><p class="cp">「一举夺魁」「金榜题名」，你所在的当时高二各班手写祝福贺卡，送给即将高考的 2026 届学长学姐；5 月 25 日的高考冲刺动员暨解压，也在五月里替他们加了一把劲。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">12.05</span>「一二·九」合唱</div><p class="cp">在最快的一学期里，仍然留了一个夜晚给整齐的歌声。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 高三 3 -->
+  <section class="page" data-idx="30" data-next="31">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">给高三 · 2027 届</div>
+      <h2 class="title anim" style="--d:160ms">把目光，<em>再放远一点</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">12.25</span>学着怎么学</div><p class="cp">元认知同课异构里的三个动作：规划路径、自我追问、反思调整。</p></div>
+        <div class="card anim left" style="--d:740ms"><div class="ct"><span class="cd">09.28—30</span>第 76 届秋季运动会</div><p class="cp">升入高三后的这场运动会，跑道、看台与一次次接力，成了冲刺年里难得松快的三天。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 32 高三提问 -->
+  <section class="page" data-idx="31" data-next="32">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">明年 1 月走进考场前，<br>最想带上的一句话是什么？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">给高三 · 2027 届</div>
+    </div>
+  </section>
+
+  <!-- 33 各自的光 -->
+  <section class="page" data-idx="32">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">04 / 各自的光</div>
+      <h2 class="title anim" style="--d:160ms">这一年，<em>光不止一种</em></h2>
+      <div class="q-glow anim wide" style="--d:280ms"></div>
+      <p class="soft-line anim" style="--d:420ms">有人在「校园之春」的舞台上亮相，<br>有人在红色跑道上冲过终点，<br>有人举起相机练构图、围在桌前解一道推理题，<br>有人在「时间邮局」投下一封信，<br>也有人在首考前投篮、跳绳，赢回一枚「勇猛精进福」。<br><br>光有很多模样，你的那一份，也正在发生。</p>
+    </div>
+  </section>
+
+  <!-- 34 考试节拍 -->
+  <section class="page" data-idx="33">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">05 / 备考的节拍</div>
+      <h2 class="title anim" style="--d:160ms">一年不止<em>一次大考</em></h2>
+      <div class="cards">
+        <div class="card anim left" style="--d:340ms"><div class="ct"><span class="cd">1 月</span>首考</div><p class="cp">2026 年 1 月，2026 届学长学姐先走进考场；2027 届的那一站，在明年 1 月。</p></div>
+        <div class="card anim left" style="--d:500ms"><div class="ct"><span class="cd">学期末</span>高一、高二学考</div><p class="cp">把一学期的积累，一门一门稳稳写进答卷。</p></div>
+        <div class="card anim left" style="--d:660ms"><div class="ct"><span class="cd">平日里</span>月考 · 限时练</div><p class="cp">月考、周测、各学科限时练，大考小考轮着来；不只为分数，更是下一次调整的起点。</p></div>
+        <div class="card anim left" style="--d:820ms"><div class="ct"><span class="cd">阶段考</span>联考 · 基测</div><p class="cp">浙东北联考、Z20 联盟考、嘉兴基测……和更多同龄人同场校准，看清自己的位置与步幅。</p></div>
+      </div>
+      <p class="after anim" style="--d:1060ms">把每一次都当作校准，而不是判决</p>
+    </div>
+  </section>
+
+  <!-- 35 年度关键词 -->
+  <section class="page" data-idx="34">
+    <div class="inner">
+      <div class="kicker anim" style="--d:60ms">06 / 年度关键词</div>
+      <h2 class="title anim" style="--d:160ms">属于这一年的<em>词</em></h2>
+      <div class="keywords">
+        <span class="kw gold anim pop" style="--d:280ms">姜文汉星</span>
+        <span class="kw anim pop" style="--d:380ms">校园之春</span>
+        <span class="kw anim pop" style="--d:480ms">时间邮局</span>
+        <span class="kw gold anim pop" style="--d:580ms">新生军训</span>
+        <span class="kw anim pop" style="--d:680ms">第 76 届运动会</span>
+        <span class="kw gold anim pop" style="--d:780ms">一二·九歌咏</span>
+        <span class="kw anim pop" style="--d:880ms">曙光摄影社</span>
+        <span class="kw anim pop" style="--d:980ms">心愿明信片</span>
+        <span class="kw anim pop" style="--d:1080ms">心理游园会</span>
+        <span class="kw anim pop" style="--d:1180ms">模拟法庭</span>
+        <span class="kw gold anim pop" style="--d:1280ms">勇猛精进福</span>
+        <span class="kw anim pop" style="--d:1380ms">首考与学考</span>
+      </div>
+      <div class="final-line anim" style="--d:1580ms">把这些词串起来，就是<span class="uname"></span>的 2026</div>
+    </div>
+  </section>
+
+  <!-- 36 新年寄语 -->
+  <section class="page" data-idx="35">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:80ms">“</div>
+      <p class="letter anim" style="--d:260ms">校园四季流转，<br>见证你们一路的跋涉与蜕变。<br>这一年里，你们在书桌前沉潜思考，<br>在赛场与舞台上舒展锋芒，<br>所有流过的汗水、熬过的难关，<br>都在悄悄塑造更好的自己。<br>不必急于求成，成长自有节奏。</p>
+      <div class="letter-from anim" style="--d:820ms">—— 致平湖中学的同学们 · 2026.12.31</div>
+    </div>
+  </section>
+
+  <!-- 37 提问 -->
+  <section class="page" data-idx="36">
+    <div class="inner">
+      <div class="q-mark anim zoom" style="--d:100ms">“</div>
+      <div class="q-text anim" style="--d:300ms">下一年，<br>你想成为怎样的自己？</div>
+      <div class="q-glow anim wide" style="--d:620ms;--t:600ms"></div>
+      <div class="q-sub anim" style="--d:780ms">眼里有光，步履坚定</div>
+    </div>
+  </section>
+
+  <!-- 38 结语 -->
+  <section class="page" data-idx="37">
+    <div class="inner">
+      <div class="final-motto anim zoom" style="--d:180ms;--t:900ms"><span class="uname"></span>，2027 见</div>
+      <div class="q-glow anim wide" style="--d:520ms"></div>
+      <div class="final-line anim" style="--d:700ms">厚德树人 · 勇猛精进　｜　难忘 2026，奔赴 2027</div>
+    </div>
+  </section>
+
+  <!-- 39 信息来源 -->
+  <section class="page" data-idx="38">
+    <div class="inner source">
+      <div class="kicker anim" style="--d:60ms">07 / 信息来源</div>
+      <h2 class="title anim" style="--d:160ms;margin-bottom:18px">信息来源</h2>
+      <div class="source-scroll anim" style="--d:280ms">
+        <div class="src-group">
+          <h4>微信公众号「浙江平湖中学」2026 年推送</h4>
+          <ul class="src-list" id="srcPosts"></ul>
+        </div>
+        <div class="src-group">
+          <h4>其他公开信息来源</h4>
+          <ul class="src-list" id="srcAux"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="controls">
+    <button id="replay" type="button">↻ 重播本页</button>
+    <button id="nextBtn" type="button">点击继续 <span>→</span></button>
+    <button id="navHint" type="button">← 返回上一页</button>
+  </div>
+</div>
+
+<script>
+const OFFICIAL = "https://mp.weixin.qq.com/s?";
+const BIZ = OFFICIAL + "__biz=MzU4MTc4MTM3MQ==";
+const posts = [
+  {d:"2026-02-06", t:"凝心聚力启新程，沐春同行贺新春——平湖中学2026年迎春游园活动欢乐举行", u:BIZ+"&mid=2247564671&idx=2&sn=77cbd8acdddcce0e8db40b2c02c62741"},
+  {d:"2026-05-11", t:"润心迎五月 积极共成长——平湖中学2026年心理健康科普月温暖启幕", u:BIZ+"&mid=2247569004&idx=1&sn=6dc156524cb23f40eaff507e9cdc7100"},
+  {d:"2026-05", t:"国风承韵，青春绽华——平湖中学第三十八届「校园之春」文艺汇演", u:BIZ+"&mid=2247569406&idx=1&sn=01c5de03f22f773fba229a331cebc8f1"},
+  {d:"2026-05-25", t:"解压冲刺，决战高考——平湖中学2026届高考冲刺动员暨解压活动", u:BIZ+"&mid=2247569563&idx=1&sn=4603ef26bbcf0c4d653b6f29ad7ccb60"},
+  {d:"2026-07-09", t:"筑梦新起点，一起向未来——平湖中学2026级新生家长见面会圆满举行", u:BIZ+"&mid=2247571812&idx=3&sn=829093b3fed59e2ab35bc65f7a35d7e3"},
+  {d:"2026-08-31", t:"锚定突破，共启新程——平湖中学举行2026学年开学典礼", u:BIZ+"&mid=2247573142&idx=1&sn=9c98537d269c1da00af90779f72cb679"},
+  {d:"2026-09", t:"勇于突破，青春有我——平湖中学开展「勇于突破」系列班会活动（一）", u:BIZ+"&mid=2247574158&idx=1&sn=348c88ebeac4a6a03b5e820fb90e3648"},
+  {d:"2026-09-30", t:"青春赴新程，社团聚活力——平湖中学2026学年社团招新暨社团展示活动圆满举办", u:BIZ+"&mid=2247574839&idx=2&sn=026eca5ed7fe48a960db6e638d5759db"},
+  {d:"2026-09-30", t:"风劲逐赛场，奋楫启新章——平湖中学第76届秋季田径运动会圆满落幕", u:BIZ+"&mid=2247574839&idx=1&sn=62c1ce87265a5faf495c04726d556062"},
+  {d:"2026-10", t:"光影筑梦，捕捉美好——平湖中学学生精品社团专题活动（一）· 曙光摄影社", u:BIZ+"&mid=2247575738&idx=1&sn=4eaeb1d2fc04c39e046a9b1508e1a5fa"},
+  {d:"2026-10", t:"迷雾启思，推理相逢——平湖中学学生精品社团专题活动（二）· 乱步推理社", u:BIZ+"&mid=2247576168&idx=2&sn=6b86847c13878801effefed473279c95"},
+  {d:"2026-10-14", t:"致平湖中学2026届毕业学子的一封信", u:BIZ+"&mid=2247575230&idx=1&sn=f04debe0eb4fabf2d6b465dc9d4a5b82"},
+  {d:"2026-10", t:"以劳动微光，焕校园新颜——平湖中学志愿者服务系列之「美丽校园」活动", u:BIZ+"&mid=2247577082&idx=2&sn=f881021d4a7f2ddaa93cdf749b48edb3"},
+  {d:"2026-11", t:"学法明理，以辩求真——平湖中学学生精品社团专题活动（三）· 模拟法庭", u:BIZ+"&mid=2247577914&idx=3&sn=f8a45e98031e54bad905c10969c280d8"},
+  {d:"2026-11", t:"歌声中的爱国情怀：平湖中学「一二·九」歌咏比赛回望", u:BIZ+"&mid=2247577915&idx=2&sn=ab97109f6ec252127bd7cf633e065c3b"},
+  {d:"2026-11", t:"心遇新程，温暖启航——平湖中学学生精品社团专题活动（四）· 心晴部落", u:BIZ+"&mid=2247578932&idx=1&sn=398fa06544e6591e61add250d96ff2a8"},
+  {d:"2026-12-10", t:"刀承古韵，印拓芳华——平湖中学学生精品社团专题活动（五）· 文印社", u:BIZ+"&mid=2247579673&idx=3&sn=0c6dc63e4113609d1e5b4117074f6098"},
+  {d:"2026-12", t:"黑白对弈，棋润童心——平湖中学学生精品社团专题活动（六）· 围棋社", u:BIZ+"&mid=2247580163&idx=1&sn=35a01480edc6054b308b7543dfb40e97"},
+  {d:"2026-12-28", t:"循证教研，激活思维——元认知能力进阶的同课异构课例展示研讨活动系列（八）", u:BIZ+"&mid=2247580215&idx=1&sn=c0b4d307a82914fdde14f6e69810f5a2"},
+  {d:"2026-12-30", t:"运动迎新蓄力量，凝心减压战首考——平湖中学2027届高三开展运动游园减压活动", u:BIZ+"&mid=2247580377&idx=1&sn=3bc4391f8bf7e687daee29885c836e28"},
+  {d:"2026-12-31", t:"难忘2026，奔赴2027！祝：新年快乐！", u:BIZ+"&mid=2247580555&idx=1&sn=126af1a1860ec33d6f45cfd497d24495"}
+];
+const aux = [
+  {d:"2026-06-06", t:"潮新闻：平湖高中这一幕幕，燃！", u:"https://tidenews.com.cn/news.html?id=3465097"},
+  {d:"2026-10-13", t:"平湖市人民政府网：擂鼓备战 2027 届高考 共筑优学平湖新高峰", u:"https://www.pinghu.gov.cn/col/col1229595923/art/2026/art_1d2246eba75342de09c1ec31304f8db9.html"},
+  {d:"2026-10-26", t:"平湖检察：秋假普法不「打烊」，走进平湖中学高一年级", u:"https://so.html5.qq.com/page/real/search_news?docid=70000021_8476af42c4144652"}
+];
+
+(function(){
+  const months=[
+    ["1月","追星的光 · 首考",1],["2月","迎春游园",0],["3月","春风序曲",0],["4月","校友归来",0],
+    ["5月","校园之春 · 心理游园",1],["6月","毕业典礼",1],["7月","新起点",0],["8月","新生军训",1],
+    ["9月","运动会 · 社团招新",1],["10月","社团专题 · 高考动员",1],["11月","一二·九排练 · 社团专题",1],["12月","一二·九歌咏 · 运动减压",1]
+  ];
+  document.getElementById("monthGrid").innerHTML = months.map((m,i)=>
+    `<div class="mcell ${m[2]?"hot":""} anim pop" style="--d:${220+i*95}ms"><div class="mm">${m[0]}</div><div class="mt">${m[1]}</div></div>`
+  ).join("");
+})();
+
+function srcHTML(list){
+  return list.map(x=>`<li><span class="sd">${x.d}</span><span class="st">${x.t}</span><a href="${x.u}" target="_blank" rel="noopener">原文 →</a></li>`).join("");
+}
+document.getElementById("srcPosts").innerHTML = srcHTML(posts.slice().reverse());
+document.getElementById("srcAux").innerHTML = srcHTML(aux);
+
+/* ===== 姓名与背景音乐 ===== */
+let userName = "";
+function fillNames(){
+  document.querySelectorAll(".uname").forEach(el=>{ el.textContent = userName || "你"; });
+  document.title = (userName ? userName + " · " : "") + "平中 2026 年度记忆";
+}
+fillNames();
+
+let audioCtx = null, musicOn = false, musicTouched = false, musicTimer = null, step = 0;
+const chords = [
+  [261.63, 329.63, 392.00, 493.88],
+  [220.00, 261.63, 329.63, 392.00],
+  [174.61, 220.00, 261.63, 329.63],
+  [196.00, 246.94, 293.66, 392.00]
+];
+function musicNote(freq, when, dur, vol){
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol, when + 0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  g.connect(audioCtx.destination);
+  [["sine",1],["triangle",2]].forEach(([type,mul])=>{
+    const o = audioCtx.createOscillator();
+    const og = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq*mul, when);
+    og.gain.value = mul===1 ? 1 : 0.12;
+    o.connect(og).connect(g);
+    o.start(when); o.stop(when + dur + 0.05);
+  });
+}
+function playBar(){
+  if(!audioCtx || !musicOn) return;
+  const chord = chords[Math.floor(step/4) % chords.length];
+  const i = step % 4;
+  const now = audioCtx.currentTime;
+  musicNote(chord[i], now, 2.1, 0.026);
+  if(i===0) musicNote(chord[0]/2, now, 3.0, 0.014);
+  step++;
+  musicTimer = setTimeout(playBar, 760);
+}
+function updateMusicBtn(){
+  const b = document.getElementById("musicBtn");
+  b.textContent = musicOn ? "♪ 音乐开" : "♪ 音乐关";
+  b.classList.toggle("off", !musicOn);
+}
+function startMusic(){
+  if(musicOn && audioCtx){ if(audioCtx.state==="suspended") audioCtx.resume(); return; }
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    musicOn = true;
+    clearTimeout(musicTimer);
+    playBar();
+  }catch(e){ musicOn = false; }
+  updateMusicBtn();
+}
+function stopMusic(){
+  musicOn = false;
+  clearTimeout(musicTimer);
+  updateMusicBtn();
+}
+document.getElementById("musicBtn").addEventListener("click",()=>{
+  musicTouched = true;
+  musicOn ? stopMusic() : startMusic();
+});
+updateMusicBtn();
+
+const nameInput = document.getElementById("nameInput");
+function confirmName(){
+  userName = nameInput.value.trim().slice(0,12) || "同学";
+  fillNames();
+  if(!musicTouched) startMusic();
+  if(cur===0){ ready = true; goTo(1); }
+}
+document.getElementById("nameSave").addEventListener("click",confirmName);
+nameInput.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ e.preventDefault(); confirmName(); }
+});
+
+/* ===== 逐页播放调度 ===== */
+const pages = [...document.querySelectorAll(".page")];
+const nextBtn = document.getElementById("nextBtn");
+const navHint = document.getElementById("navHint");
+const progress = document.getElementById("progress");
+const pageNo = document.getElementById("pageNo");
+const TOTAL = pages.length;
+let cur = 0, ready = false, timer = null, rafIds = [], historyStack = [];
+
+document.getElementById("pageTotal").textContent = String(TOTAL).padStart(2,"0");
+
+function clearPending(){
+  if(timer) clearTimeout(timer);
+  rafIds.forEach(id=>cancelAnimationFrame(id));
+  rafIds = [];
+  nextBtn.classList.remove("show");
+  navHint.classList.remove("show");
+  ready = false;
+}
+function runCounters(page){
+  page.querySelectorAll(".count").forEach(el=>{
+    const to = +el.dataset.to, dur = +el.dataset.dur || 1000;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1,(now-start)/dur);
+      el.textContent = Math.round(to*(1-Math.pow(1-p,3)));
+      if(p<1) rafIds.push(requestAnimationFrame(tick));
+    }
+    rafIds.push(requestAnimationFrame(tick));
+  });
+}
+function scheduleCurrent(){
+  clearPending();
+  const page = pages[cur];
+  runCounters(page);
+  let end = 400;
+  page.querySelectorAll(".anim").forEach(el=>{
+    const d = parseFloat(el.style.getPropertyValue("--d")) || 0;
+    const t = parseFloat(el.style.getPropertyValue("--t")) || 720;
+    end = Math.max(end, d + t);
+  });
+  timer = setTimeout(()=>{
+    ready = true;
+    nextBtn.classList.add("show");
+    if(historyStack.length && cur>0) navHint.classList.add("show");
+    nextBtn.innerHTML = cur===TOTAL-1 ? '回到开头 <span>↺</span>' : '点击继续 <span>→</span>';
+  }, end + 160);
+}
+function targetNext(){
+  const raw = pages[cur].dataset.next;
+  return raw!==undefined ? +raw : cur+1;
+}
+function goTo(index, push=true){
+  if(index<0 || index>=TOTAL || index===cur) return;
+  if(index>cur && !ready) return;
+  const old = pages[cur];
+  old.classList.remove("active","out-up","out-down");
+  old.classList.add(index>cur ? "out-up" : "out-down");
+  setTimeout(()=>old.classList.remove("out-up","out-down"),650);
+  if(push) historyStack.push(cur);
+  cur = index;
+  const next = pages[cur];
+  next.style.transition = "none";
+  next.classList.remove("active","out-up","out-down");
+  next.classList.add("active");
+  void next.offsetWidth;
+  next.style.transition = "";
+  pageNo.textContent = String(cur+1).padStart(2,"0");
+  progress.style.width = ((cur+1)/TOTAL*100)+"%";
+  scheduleCurrent();
+}
+function goBack(){
+  if(!historyStack.length) return;
+  const prev = historyStack.pop();
+  if(prev===cur) return;
+  const old = pages[cur];
+  old.classList.remove("active","out-up","out-down");
+  old.classList.add("out-down");
+  setTimeout(()=>old.classList.remove("out-down"),650);
+  cur = prev;
+  const next = pages[cur];
+  next.style.transition = "none";
+  next.classList.remove("active","out-up","out-down");
+  next.classList.add("active");
+  void next.offsetWidth;
+  next.style.transition = "";
+  pageNo.textContent = String(cur+1).padStart(2,"0");
+  progress.style.width = ((cur+1)/TOTAL*100)+"%";
+  scheduleCurrent();
+}
+function advance(){
+  if(!ready) return;
+  if(cur===0){ confirmName(); return; }
+  if(cur===TOTAL-1){ historyStack=[]; goTo(0,false); }
+  else goTo(targetNext());
+}
+function restartCurrent(){
+  const page = pages[cur];
+  page.classList.remove("active");
+  void page.offsetWidth;
+  page.classList.add("active");
+  scheduleCurrent();
+}
+
+nextBtn.addEventListener("click",advance);
+navHint.addEventListener("click",goBack);
+document.getElementById("replay").addEventListener("click",restartCurrent);
+document.querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{
+  if(ready) goTo(+b.dataset.go);
+}));
+document.getElementById("stage").addEventListener("click",e=>{
+  if(e.target.closest("a,button,input,.name-box,.source-scroll")) return;
+  advance();
+});
+window.addEventListener("keydown",e=>{
+  if(e.target.closest && e.target.closest("input,textarea")) return;
+  if(["ArrowRight","ArrowDown"," ","PageDown","Enter"].includes(e.key)){ e.preventDefault(); advance(); }
+  else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); goBack(); }
+});
+let wheelLock = 0;
+window.addEventListener("wheel",e=>{
+  const inScroll = e.target.closest(".source-scroll");
+  if(inScroll){
+    const s = inScroll;
+    if((e.deltaY>0 && s.scrollTop+s.clientHeight<s.scrollHeight-2) || (e.deltaY<0 && s.scrollTop>2)) return;
+  }
+  const now = Date.now();
+  if(now-wheelLock<750) return;
+  if(e.deltaY>24){ if(ready){ wheelLock=now; advance(); } }
+  else if(e.deltaY<-24){ wheelLock=now; goBack(); }
+},{passive:true});
+let touchY = null;
+window.addEventListener("touchstart",e=>{ touchY=e.touches[0].clientY; },{passive:true});
+window.addEventListener("touchend",e=>{
+  if(touchY===null) return;
+  if(e.target.closest(".source-scroll")){ touchY=null; return; }
+  const dy = touchY - e.changedTouches[0].clientY;
+  touchY = null;
+  if(Math.abs(dy)<52) return;
+  if(dy>0) advance(); else goBack();
+},{passive:true});
+
+pages[0].classList.add("active");
+progress.style.width = (1/TOTAL*100)+"%";
+scheduleCurrent();
+</script>
+</body>
+</html>
