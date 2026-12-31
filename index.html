@@ -210,10 +210,14 @@ a:hover{text-decoration:underline}
 .src-list .st{flex:1;color:var(--ink)}
 .src-list a{white-space:nowrap;font-size:11.5px;color:var(--gold)}
 
-#controls{position:absolute;bottom:0;left:0;right:0;z-index:35;padding:16px 24px calc(22px + env(safe-area-inset-bottom));
+#controls{position:absolute;bottom:0;left:0;right:0;z-index:35;padding:16px 24px calc(34px + env(safe-area-inset-bottom));
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(0deg,rgba(220,236,247,.88),rgba(220,236,247,0))}
-#replay{position:absolute;left:24px;bottom:calc(26px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(220,236,247,.92),rgba(220,236,247,0))}
+.site-credit{position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));
+  text-align:center;font-size:10px;letter-spacing:.05em;color:rgba(46,84,108,.58);
+  pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site-credit b{font-weight:600;color:rgba(46,84,108,.76)}
+#replay{position:absolute;left:24px;bottom:calc(40px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
   padding:8px 13px;font-size:12px;cursor:pointer;transition:.25s;font-family:inherit;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -226,7 +230,7 @@ a:hover{text-decoration:underline}
 #nextBtn.show{opacity:1;transform:none;pointer-events:auto}
 #nextBtn:hover{background:rgba(255,255,255,.94);box-shadow:0 14px 34px rgba(58,110,145,.18)}
 #nextBtn span{margin-left:6px}
-#navHint{position:absolute;right:24px;bottom:calc(26px + env(safe-area-inset-bottom));
+#navHint{position:absolute;right:24px;bottom:calc(40px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.46);border:1px solid var(--glass-line);color:var(--ink-soft);border-radius:99px;
   padding:8px 13px;font-size:12px;cursor:pointer;font-family:inherit;
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
@@ -371,7 +375,7 @@ a:hover{text-decoration:underline}
       <div class="event-badge anim pop" style="--d:80ms">5 月 · 舞台与心</div>
       <h2 class="event-title anim" style="--d:220ms">国风，和「时间邮局」</h2>
       <div class="q-glow anim wide" style="--d:360ms"></div>
-      <p class="event-desc anim" style="--d:480ms">第三十八届「校园之春」以「国风」为题：<br>灵舞社《众里寻他》、空竹《炫舞》、课本剧《雷雨》、合唱《立春》轮番登场。<br><br>5 月 8 日，心理游园会在篮球场开张，<br>红色「时间邮局」前排起队，绘画社的 24 幅积极心理品质插画、体感游戏与桌面游戏，<br>把五月的风变得很轻。</p>
+      <p class="event-desc anim" style="--d:480ms">第三十八届「校园之春」以「国风」为题：<br>灵舞社《众里寻他》、空竹《炫舞》、课本剧《雷雨》、合唱《立春》轮番登场。<br><br>5 月 8 日，心理游园会在篮球场开张，<br>红色「时间邮局」前排起队，绘画社的 24 幅积极心理品质插画、体感游戏与桌面游戏，<br>把五月的风变得很轻。<br><br>5 月 23 日，「平中18度曙光摄影社」发布《2026校园之春全程回顾》与《心理社活动》，<br>把那几天的热闹替大家留了下来。</p>
     </div>
   </section>
 
@@ -730,6 +734,7 @@ a:hover{text-decoration:underline}
     <button id="replay" type="button">↻ 重播本页</button>
     <button id="nextBtn" type="button">点击继续 <span>→</span></button>
     <button id="navHint" type="button">← 返回上一页</button>
+    <div class="site-credit">由 <b>WorkBuddy</b> · <b>Cloudflare</b> · <b>GitHub</b> 强力驱动　|　Copyright © 2026 <b>Wisp</b></div>
   </div>
 </div>
 
@@ -762,7 +767,8 @@ const posts = [
 const aux = [
   {d:"2026-06-06", t:"潮新闻：平湖高中这一幕幕，燃！", u:"https://tidenews.com.cn/news.html?id=3465097"},
   {d:"2026-10-13", t:"平湖市人民政府网：擂鼓备战 2027 届高考 共筑优学平湖新高峰", u:"https://www.pinghu.gov.cn/col/col1229595923/art/2026/art_1d2246eba75342de09c1ec31304f8db9.html"},
-  {d:"2026-10-26", t:"平湖检察：秋假普法不「打烊」，走进平湖中学高一年级", u:"https://so.html5.qq.com/page/real/search_news?docid=70000021_8476af42c4144652"}
+  {d:"2026-10-26", t:"平湖检察：秋假普法不「打烊」，走进平湖中学高一年级", u:"https://so.html5.qq.com/page/real/search_news?docid=70000021_8476af42c4144652"},
+  {d:"2026-05-23", t:"抖音 · 平中18度曙光摄影社：《2026校园之春全程回顾》《心理社活动》", u:""}
 ];
 
 (function(){
@@ -777,7 +783,7 @@ const aux = [
 })();
 
 function srcHTML(list){
-  return list.map(x=>`<li><span class="sd">${x.d}</span><span class="st">${x.t}</span><a href="${x.u}" target="_blank" rel="noopener">原文 →</a></li>`).join("");
+  return list.map(x=>`<li><span class="sd">${x.d}</span><span class="st">${x.t}</span>${x.u?`<a href="${x.u}" target="_blank" rel="noopener">原文 →</a>`:""}</li>`).join("");
 }
 document.getElementById("srcPosts").innerHTML = srcHTML(posts.slice().reverse());
 document.getElementById("srcAux").innerHTML = srcHTML(aux);
